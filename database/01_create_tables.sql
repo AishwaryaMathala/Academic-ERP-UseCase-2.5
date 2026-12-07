@@ -1,0 +1,9 @@
+-- Relevant subset for Academic ERP Use Case 2.5: Course TimeTable
+CREATE TABLE domains (domain_id BIGINT PRIMARY KEY, program VARCHAR(120) NOT NULL UNIQUE, batch VARCHAR(30), capacity INTEGER, qualification VARCHAR(160));
+CREATE TABLE courses (course_id BIGINT PRIMARY KEY, course_code VARCHAR(30) NOT NULL UNIQUE, name VARCHAR(160) NOT NULL, description TEXT, year INTEGER, term VARCHAR(30), faculty VARCHAR(120), credits INTEGER, capacity INTEGER);
+CREATE TABLE course_domain (id BIGINT PRIMARY KEY, course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE, domain_id BIGINT NOT NULL REFERENCES domains(domain_id) ON DELETE CASCADE, CONSTRAINT uq_course_domain UNIQUE(course_id,domain_id));
+CREATE TABLE course_schedule (id BIGINT PRIMARY KEY, course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE, time VARCHAR(40) NOT NULL, day VARCHAR(15) NOT NULL, room VARCHAR(40), building VARCHAR(100));
+CREATE TABLE employees (employee_id BIGINT PRIMARY KEY, first_name VARCHAR(80), last_name VARCHAR(80), email VARCHAR(160) UNIQUE NOT NULL, title VARCHAR(100));
+CREATE TABLE faculty_courses (id BIGINT PRIMARY KEY, faculty BIGINT NOT NULL REFERENCES employees(employee_id), course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE, CONSTRAINT uq_faculty_course UNIQUE(faculty,course_id));
+CREATE TABLE students (student_id BIGINT PRIMARY KEY, roll_number VARCHAR(30) NOT NULL UNIQUE, first_name VARCHAR(80), last_name VARCHAR(80), email VARCHAR(160) UNIQUE NOT NULL);
+CREATE TABLE student_courses (id BIGINT PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(student_id) ON DELETE CASCADE, course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE, grade_id BIGINT, comments TEXT, CONSTRAINT uq_student_course UNIQUE(student_id,course_id));

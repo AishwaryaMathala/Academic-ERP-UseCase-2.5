@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: academic-erp-db
+    environment:
+      POSTGRES_DB: academic_erp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5433:5432"]
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d academic_erp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  erp_data:
