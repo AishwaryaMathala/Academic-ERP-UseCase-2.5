@@ -1,4 +1,4 @@
-# Academic ERP – Use Case 2.5: Course TimeTable
+# Academic ERP – Use Case 2.5: Course Timetable
 
 A web-based Academic ERP module developed for the ESD Mini Project at IIIT Bangalore.
 
